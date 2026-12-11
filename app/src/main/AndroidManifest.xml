@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <application
+        android:name=".QLSKApplication"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.QLSK"
+        tools:targetApi="31">
+
+        <!-- Dashboard công khai - Launcher -->
+        <activity
+            android:name=".ui.dashboard.DashboardActivity"
+            android:exported="true"
+            android:windowSoftInputMode="stateHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Đăng nhập -->
+        <activity
+            android:name=".ui.login.LoginActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Bệnh nhân -->
+        <activity
+            android:name=".ui.patient.PatientListActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.dashboard.DashboardActivity"
+            android:windowSoftInputMode="stateHidden" />
+        <activity
+            android:name=".ui.patient.AddEditPatientActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.patient.PatientListActivity"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.patient.PatientDetailActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.patient.PatientListActivity"
+            android:windowSoftInputMode="stateHidden" />
+
+        <!-- Bác sĩ -->
+        <activity
+            android:name=".ui.doctor.DoctorListActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.dashboard.DashboardActivity"
+            android:windowSoftInputMode="stateHidden" />
+        <activity
+            android:name=".ui.doctor.AddEditDoctorActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.doctor.DoctorListActivity"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.doctor.DoctorDetailActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.doctor.DoctorListActivity"
+            android:windowSoftInputMode="stateHidden" />
+
+        <!-- Lịch khám -->
+        <activity
+            android:name=".ui.appointment.AppointmentListActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.dashboard.DashboardActivity"
+            android:windowSoftInputMode="stateHidden" />
+        <activity
+            android:name=".ui.appointment.AddEditAppointmentActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.appointment.AppointmentListActivity"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Hồ sơ bệnh án -->
+        <activity
+            android:name=".ui.medicalrecord.MedicalRecordListActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.dashboard.DashboardActivity"
+            android:windowSoftInputMode="stateHidden" />
+        <activity
+            android:name=".ui.medicalrecord.AddEditMedicalRecordActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.medicalrecord.MedicalRecordListActivity"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.medicalrecord.MedicalRecordDetailActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.medicalrecord.MedicalRecordListActivity"
+            android:windowSoftInputMode="stateHidden" />
+
+        <!-- Quản trị viên -->
+        <activity
+            android:name=".ui.admin.AdminDashboardActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.login.LoginActivity"
+            android:windowSoftInputMode="stateHidden" />
+        <activity
+            android:name=".ui.admin.AdminListActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.admin.AdminDashboardActivity"
+            android:windowSoftInputMode="stateHidden" />
+        <activity
+            android:name=".ui.admin.AddEditAdminActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.admin.AdminListActivity"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.admin.ChangePasswordActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.admin.AdminDashboardActivity"
+            android:windowSoftInputMode="adjustResize" />
+
+    </application>
+
+</manifest>

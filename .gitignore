@@ -1,0 +1,33 @@
+# Gradle & Kotlin caches
+.gradle/
+.kotlin/
+build/
+
+# Android Studio / IntelliJ IDE
+*.iml
+/.idea/
+.DS_Store
+
+# Local environment config
+local.properties
+
+# Native / C++ build artifacts
+.externalNativeBuild/
+.cxx/
+
+# Android Studio captures
+/captures/
+
+# Built application files
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# Log files
+*.log
+
+# Keystore files
+*.jks
+*.keystore
